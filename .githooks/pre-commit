@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Keep the generated nav blocks in zensical.toml out of commits.
+
+``macros/generate_nav.py`` rewrites the portfolio/news nav blocks
+in zensical.toml from page front matter. The deploy workflow already
+runs it fresh on every push (see .github/workflows/deploy.yml), so
+the regenerated blocks never need to be committed — running it locally
+is only for previewing the nav with ``zensical serve``.
+
+If zensical.toml is staged and its nav blocks differ from HEAD, this
+hook resets just those blocks to the HEAD version before the commit
+is made. Everything else staged (other files, other edits to
+zensical.toml) is left alone.
+"""
+
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+TOML_PATH = 'zensical.toml'
+
+# ---------------------------------------------------------------------------
+# Read portfolio/news nav labels from zensical.toml
+# ---------------------------------------------------------------------------
+try:
+    if sys.version_info >= (3, 11):
+        import tomllib
+    else:
+        import tomli as tomllib  # type: ignore[no-redef]
+
+    _root = Path(
+        subprocess.check_output(
+            ['git', 'rev-parse', '--show-toplevel'], text=True
+        ).strip()
+    )
+    with open(_root / TOML_PATH, 'rb') as _fh:
+        _conf = tomllib.load(_fh)
+    _pf = _conf.get('project', {}).get('extra', {}).get('portfolio_framework', {})
+    _PORTFOLIO_LABEL = _pf.get('portfolio_label', 'Portfolio')
+    _NEWS_LABEL = _pf.get('news_label', 'News & Events')
+except Exception:  # noqa: BLE001
+    _PORTFOLIO_LABEL = 'Portfolio'
+    _NEWS_LABEL = 'News & Events'
+
+
+def _quote_label(label: str) -> str:
+    """Quote nav label if it contains spaces or ampersands."""
+    return f'"{label}"' if (' ' in label or '&' in label) else label
+
+
+_PORTFOLIO_BLOCK_RE = re.compile(
+    rf'(\{{ {re.escape(_quote_label(_PORTFOLIO_LABEL))} = \[\n).*?(\n  \] \}},)',
+    re.DOTALL,
+)
+_NEWS_BLOCK_RE = re.compile(
+    rf'(\{{ {re.escape(_quote_label(_NEWS_LABEL))} = \[\n).*?(\n  \] \}},)',
+    re.DOTALL,
+)
+
+
+def _staged_files(root: Path) -> list[str]:
+    out = subprocess.check_output(
+        ['git', 'diff', '--cached', '--name-only'], text=True, cwd=root
+    )
+    return out.splitlines()
+
+
+def _show(root: Path, ref: str, path: str) -> str:
+    spec = f':{path}' if ref == ':' else f'{ref}:{path}'
+    return subprocess.check_output(
+        ['git', 'show', spec], text=True, cwd=root
+    )
+
+
+def _index_mode(root: Path, path: str) -> str:
+    out = subprocess.check_output(['git', 'ls-files', '-s', path], text=True, cwd=root)
+    return out.split()[0] if out else '100644'
+
+
+def _write_index_blob(root: Path, path: str, content: str) -> None:
+    blob_sha = subprocess.run(
+        ['git', 'hash-object', '-w', '--stdin'],
+        input=content, text=True, cwd=root, capture_output=True, check=True,
+    ).stdout.strip()
+    mode = _index_mode(root, path)
+    subprocess.run(
+        ['git', 'update-index', '--cacheinfo', f'{mode},{blob_sha},{path}'],
+        cwd=root, check=True,
+    )
+
+
+def main() -> int:
+    root = Path(
+        subprocess.check_output(
+            ['git', 'rev-parse', '--show-toplevel'], text=True
+        ).strip()
+    )
+
+    if TOML_PATH not in _staged_files(root):
+        return 0
+
+    try:
+        head_text = _show(root, 'HEAD', TOML_PATH)
+    except subprocess.CalledProcessError:
+        return 0  # newly added file, nothing to preserve
+
+    staged_text = _show(root, ':', TOML_PATH)
+    restored_text = staged_text
+    reverted = False
+
+    for pattern in (_PORTFOLIO_BLOCK_RE, _NEWS_BLOCK_RE):
+        head_match = pattern.search(head_text)
+        staged_match = pattern.search(staged_text)
+        if (
+            head_match
+            and staged_match
+            and head_match.group(0) != staged_match.group(0)
+        ):
+            restored_text = pattern.sub(
+                lambda m, h=head_match: h.group(0), restored_text, count=1
+            )
+            reverted = True
+
+    if reverted:
+        _write_index_blob(root, TOML_PATH, restored_text)
+        print(
+            'pre-commit: reverted regenerated nav blocks in zensical.toml '
+            'before committing — these are rebuilt automatically by the '
+            'deploy workflow. (Your local working copy still has the '
+            'regenerated version for previewing with `zensical serve`.)'
+        )
+
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

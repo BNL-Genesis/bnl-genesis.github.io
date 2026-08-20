@@ -1,0 +1,123 @@
+[project]
+site_name = "BNL Genesis Mission Portfolio"
+site_description = "Brookhaven National Laboratory's contributions to the DOE Genesis Mission — showcasing projects and resources in AI, HPC, and scientific computing."
+site_author = "Brookhaven National Laboratory"
+copyright = "&copy; 2026 Brookhaven National Laboratory. All rights reserved."
+site_url = "https://bnl-genesis.github.io"
+repo_url = "https://github.com/BNL-Genesis"
+repo_name = "BNL-Genesis"
+
+# The dynamic dropdown entries (portfolio, news sections) are regenerated
+# from page front matter by `macros/generate_nav.py` — run it after adding,
+# removing, or renaming a page rather than editing the nav block by hand.
+# The deploy workflow always re-runs generate_nav.py in CI.
+nav = [
+  { Home = "index.md" },
+  { Portfolio = [
+    { Overview = "portfolio/index.md" },
+  ] },
+  { "News & Events" = [
+    { Overview = "news/index.md" },
+  ] },
+  { Resources = "resources/index.md" },
+  { About = "about/index.md" },
+]
+
+extra_css = ["assets/stylesheets/extra.css"]
+
+# The macros plugin renders the portfolio gallery, project
+# metadata panels, and News & Events list from page front matter.
+# `macros/main.py` is the plugin entry point, it loads macros from
+# `macros/{projects,events}.py`, which define their own macros.
+plugins = [
+  "search",
+  { macros = { module_name = "macros/main" } }
+]
+
+[project.theme]
+name = "material"
+logo = "assets/images/logo-black.svg"
+favicon = "assets/images/favicon.svg"
+language = "en"
+font = {
+  text = "Inter",
+  code = "JetBrains Mono"
+}
+features = [
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.sections",
+  "navigation.expand",
+  "navigation.top",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.progress",
+  "search.suggest",
+  "search.highlight",
+  "content.tabs.link",
+  "toc.follow",
+  "header.autohide",
+]
+
+icon = {
+  repo = "fontawesome/brands/git-alt"
+}
+
+palette = [
+  {
+    scheme = "default",
+    primary = "indigo",
+    accent = "light blue",
+    toggle.icon = "material/weather-sunny",
+    toggle.name = "Switch to dark mode"
+  },
+  {
+    scheme = "slate",
+    primary = "indigo",
+    accent = "light blue",
+    toggle.icon = "material/weather-night",
+    toggle.name = "Switch to light mode"
+  }
+]
+
+[project.extra]
+social = [
+  { icon = "fontawesome/solid/globe",
+    name = "Brookhaven National Laboratory",
+    link = "https://www.bnl.gov" },
+  { icon = "fontawesome/brands/github",
+    name = "BNL Genesis Mission on GitHub",
+    link = "https://github.com/BNL-Genesis" },
+]
+
+[project.extra.generator]
+enable = false
+
+[project.extra.portfolio_framework]
+role_badge_prefix = "BNL"
+portfolio_dir = "portfolio"
+portfolio_label = "Portfolio"
+news_dir = "news"
+news_label = "News & Events"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc = { permalink = true }
+
+[project.markdown_extensions.pymdownx]
+details = {}
+superfences = {}
+tabbed = { alternate_style = true }
+emoji = {
+  emoji_index = "zensical.extensions.emoji.twemoji",
+  emoji_generator = "zensical.extensions.emoji.to_svg"
+}
+highlight = { anchor_linenums = true }
+mark = {}
+smartsymbols = {}
+tasklist = { custom_checkbox = true }
