@@ -8,6 +8,16 @@ The BNL Genesis Mission Portfolio website showcases Brookhaven National Laborato
 
 ---
 
+## Contributing Content
+
+All portfolio projects, news/events, and documentation are authored, reviewed, and approved in the upstream repository:
+
+- **[`BNL-Genesis/portfolio-docs`](https://github.com/BNL-Genesis/portfolio-docs)**
+
+Please refer to the [Upstream Content Authoring Guide](https://github.com/BNL-Genesis/portfolio-docs#content-authoring-guide) for instructions on creating new pages and submitting them for the required three-stakeholder review (Admins, Management, Export Control). Changes merged in `portfolio-docs` are automatically synchronized to this repository via GitHub Actions.
+
+---
+
 ## Local Development
 
 This project is a static website. Follow the steps below to preview and build the site locally.
@@ -62,16 +72,6 @@ zensical build --clean
 ```
 
 The static site is generated in the `site/` directory.
-
----
-
-## Contributing Content
-
-All portfolio projects, news/events, and documentation are authored, reviewed, and approved in the upstream repository:
-
-- **[`BNL-Genesis/portfolio-docs`](https://github.com/BNL-Genesis/portfolio-docs)**
-
-Please refer to the [Upstream Content Authoring Guide](https://github.com/BNL-Genesis/portfolio-docs#content-authoring-guide) for instructions on creating new pages and submitting them for the required three-stakeholder review (Admins, Management, Export Control). Changes merged in `portfolio-docs` are automatically synchronized to this repository via GitHub Actions.
 
 ---
 
