@@ -1,0 +1,8 @@
+# Default owners
+* @BNL-Genesis/admins
+
+# Site configuration
+/zensical.toml @BNL-Genesis/admins
+
+# Documentation
+/README.md @BNL-Genesis/admins
