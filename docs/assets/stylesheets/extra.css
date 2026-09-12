@@ -207,14 +207,15 @@
 /* ---------- Badges ---------- */
 .badge {
   display: inline-block;
-  padding: 0.2em 0.65em;
-  font-size: 0.75rem;
+  padding: 0.15em 0.6em;
+  font-size: 0.65rem;
   font-weight: 600;
   border-radius: 1rem;
-  letter-spacing: 0.02em;
-  line-height: 1.5;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
   margin-right: 0.35rem;
   margin-bottom: 0.35rem;
+  vertical-align: middle;
 }
 
 .badge--active {
@@ -237,44 +238,28 @@
   color: #74b9ff;
 }
 
+.badge--selected,
 .badge--planned {
   background: rgba(23, 162, 184, 0.12);
   color: #117a8b;
 }
 
+[data-md-color-scheme="slate"] .badge--selected,
 [data-md-color-scheme="slate"] .badge--planned {
   background: rgba(23, 162, 184, 0.2);
   color: #66d9ef;
 }
 
-.badge--on-hold {
-  background: rgba(253, 126, 20, 0.12);
-  color: #d16300;
-}
-
-[data-md-color-scheme="slate"] .badge--on-hold {
-  background: rgba(253, 126, 20, 0.2);
-  color: #fd7e14;
-}
-
+.badge--on-hold,
 .badge--canceled {
   background: rgba(220, 53, 69, 0.12);
   color: #a71d2a;
 }
 
+[data-md-color-scheme="slate"] .badge--on-hold,
 [data-md-color-scheme="slate"] .badge--canceled {
   background: rgba(220, 53, 69, 0.2);
   color: #ff8787;
-}
-
-.badge--selected {
-  background: rgba(253, 126, 20, 0.12);
-  color: #d16300;
-}
-
-[data-md-color-scheme="slate"] .badge--selected {
-  background: rgba(253, 126, 20, 0.2);
-  color: #fd7e14;
 }
 
 .badge--lead {
@@ -305,6 +290,23 @@
 [data-md-color-scheme="slate"] .badge--domain {
   background: rgba(253, 126, 20, 0.2);
   color: #fd7e14;
+}
+
+/* any `stage:` value not listed below inherits this. */
+[class*="badge--stage"],
+[class*="badge--phase"],
+[class*="badge--tier"],
+[class*="badge--track"] {
+  background: rgba(111, 66, 193, 0.10);
+  color: #5a2d82;
+}
+
+[data-md-color-scheme="slate"] [class*="badge--stage"],
+[data-md-color-scheme="slate"] [class*="badge--phase"],
+[data-md-color-scheme="slate"] [class*="badge--tier"],
+[data-md-color-scheme="slate"] [class*="badge--track"] {
+  background: rgba(111, 66, 193, 0.20);
+  color: #c084fc;
 }
 
 .badge--news {

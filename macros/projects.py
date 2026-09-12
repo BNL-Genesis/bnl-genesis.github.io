@@ -79,13 +79,13 @@ def _badge(value: str, kind: str, label: str | None = None) -> str:
 
     Args:
         value: Metadata value used to derive the modifier class.
-        kind: Badge family, one of ``state``, ``role`` or ``domain``.
+        kind: Badge family, ``role``, ``stage``, ``state`` or ``domain``.
         label: Text to display; defaults to *value*.
 
     Returns:
         A ``<span>`` element carrying the badge classes.
     """
-    modifier = slug(value) if kind in ("state", "role") else kind
+    modifier = slug(value) if kind in ("role", "stage", "state") else kind
     return f'<span class="badge badge--{modifier}">{label or value}</span>'
 
 
@@ -95,7 +95,7 @@ def _split_list(value: str) -> list[str]:
 
 
 def _meta_badges(get, role_prefix: str = "") -> list[str]:
-    """Build the state/role/domain badges shared by cards and pages.
+    """Build the role/stage/state/domain badges shared by cards and pages.
 
     Args:
         get: A ``.get(key)`` accessor over a project's metadata, e.g. a
@@ -105,19 +105,23 @@ def _meta_badges(get, role_prefix: str = "") -> list[str]:
             just the role value.
 
     Returns:
-        Badge ``<span>`` elements, one per state, role and domain
+        Badge ``<span>`` elements, one per role, stage, state and domain
         item present in the metadata.
     """
     badges = []
-
-    state = get("state")
-    if state:
-        badges.append(_badge(str(state), "state"))
 
     role = get("role")
     if role:
         label = f"{role_prefix} {role}".strip() if role_prefix else str(role)
         badges.append(_badge(str(role), "role", label))
+
+    stage = get("stage")
+    if stage:
+        badges.append(_badge(str(stage), "stage"))
+
+    state = get("state")
+    if state:
+        badges.append(_badge(str(state), "state"))
 
     domain = get("domain")
     if domain:
