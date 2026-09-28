@@ -3,7 +3,7 @@
 [![Deploy Portfolio](https://github.com/BNL-Genesis/bnl-genesis.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/BNL-Genesis/bnl-genesis.github.io/actions/workflows/deploy.yml)
 [![Public Site](https://img.shields.io/badge/Public%20Site-bnl--genesis.github.io-blue)](https://bnl-genesis.github.io)
 
-The BNL Genesis Mission Portfolio website showcases Brookhaven National Laboratory's contributions to DOE's Genesis Mission — projects and resources in AI, HPC, and scientific computing. It is built with [Zensical](https://zensical.org) and was scaffolded with [SciPortfolio](https://github.com/BNL-CSD-Foundry/sci-portfolio-forge).
+The BNL Genesis Mission Portfolio website showcases Brookhaven National Laboratory's contributions to DOE's Genesis Mission, including projects and resources in AI, HPC, and scientific computing. It is built with [Zensical](https://zensical.org) and was scaffolded with [SciPortfolio](https://github.com/BNL-CSD-Foundry/sci-portfolio-forge).
 
 ---
 
