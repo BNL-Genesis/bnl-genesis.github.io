@@ -40,7 +40,7 @@ Individual projects may provide additional or alternative:
 - attribution requirements;
 - institutional acknowledgments;
 - licensing terms; or
-- notices applicable to specific figures, images, data, or other materials.
+- restrictions or notices applicable to particular images, figures, data, or other materials.
 
 Where project-specific terms are provided, those terms take precedence for the identified material.
 
@@ -52,10 +52,6 @@ Third-party software, templates, images, photographs, figures, logos, trademarks
 
 See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-## Copyright and U.S. Government Rights
+---
 
-This repository may contain materials produced by Brookhaven Science Associates, LLC
-under Contract No. DE-SC0012704 with the U.S. Department of Energy and may be subject
-to applicable U.S. Government rights.
-
-See [`NOTICE`](NOTICE) for additional information.
+See also: [`NOTICE`](NOTICE) for copyright, U.S. Government rights, and related information.
