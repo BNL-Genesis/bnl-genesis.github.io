@@ -11,12 +11,12 @@ The BNL Genesis Mission Portfolio website showcases Brookhaven National Laborato
 
 All portfolio projects, news/events, and documentation are authored, reviewed, and approved in the upstream repository:
 
-- **[`BNL-Genesis/portfolio-docs`](https://github.com/BNL-Genesis/portfolio-docs)**
+- [`BNL-Genesis/portfolio-docs`](https://github.com/BNL-Genesis/portfolio-docs)
 
-Please refer to the [Upstream Content Authoring Guide](https://github.com/BNL-Genesis/portfolio-docs#content-authoring-guide) for instructions on creating new pages and submitting them for the required three-stakeholder review (Admins, Management, Export Control). Changes merged in `portfolio-docs` are automatically synchronized to this repository via GitHub Actions.
+Please refer to the [Upstream Content Authoring Guide](https://github.com/BNL-Genesis/portfolio-docs#content-authoring-guide) for instructions on creating new pages and submitting them for the required two-stakeholder review (Admins, Project Managers). Changes merged in `portfolio-docs` are automatically synchronized to this repository via GitHub Actions.
 
 > [!NOTE]
-> Repository access requests are handled through [`BNL-Genesis/portfolio-support`](https://github.com/BNL-Genesis/portfolio-support/issues).
+> Repository access requests are handled through [`BNL-Genesis/support`](https://github.com/BNL-Genesis/support/issues).
 
 ---
 
