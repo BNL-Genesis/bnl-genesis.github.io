@@ -2,7 +2,7 @@
 * @BNL-Genesis/admins
 
 # Site configuration
-/zensical.toml @BNL-Genesis/admins
+# /zensical.toml @BNL-Genesis/admins
 
 # Documentation
-/README.md @BNL-Genesis/admins
+# /README.md @BNL-Genesis/admins

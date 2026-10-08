@@ -2,10 +2,10 @@
 site_name = "BNL Genesis Mission Portfolio"
 site_description = "Brookhaven National Laboratory's contributions to the DOE Genesis Mission — showcasing projects and resources in AI, HPC, and scientific computing."
 site_author = "Brookhaven National Laboratory"
-copyright = "&copy; 2026 Brookhaven National Laboratory. All rights reserved."
+copyright = "&copy; 2026 Brookhaven National Laboratory &middot; <a href=\"https://github.com/BNL-Genesis/bnl-genesis.github.io/blob/main/LICENSING.md\">Licensing</a>"
 site_url = "https://bnl-genesis.github.io"
-repo_url = "https://github.com/BNL-Genesis"
-repo_name = "BNL-Genesis"
+repo_url = "https://github.com/BNL-Genesis/bnl-genesis.github.io"
+repo_name = "bnl-genesis.github.io"
 
 # The dynamic dropdown entries (portfolio, news sections) are regenerated
 # from page front matter by `macros/generate_nav.py` — run it after adding,
@@ -39,10 +39,8 @@ name = "material"
 logo = "assets/images/logo-black.svg"
 favicon = "assets/images/favicon.svg"
 language = "en"
-font = {
-  text = "Inter",
-  code = "JetBrains Mono"
-}
+# Fonts (Inter, JetBrains Mono) are self-hosted under assets/fonts
+font = false
 features = [
   "navigation.tabs",
   "navigation.tabs.sticky",

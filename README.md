@@ -2,7 +2,7 @@
 
 [![Deploy Portfolio](https://github.com/BNL-Genesis/bnl-genesis.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/BNL-Genesis/bnl-genesis.github.io/actions/workflows/deploy.yml)
 [![Public Site](https://img.shields.io/badge/Public%20Site-bnl--genesis.github.io-blue)](https://bnl-genesis.github.io)
-[![Visibility: Public](https://img.shields.io/badge/Visibility-Public-blue?logo=github)]()
+![Visibility: Public](https://img.shields.io/badge/Visibility-Public-blue?logo=github)
 [![Licensing: BSD-3-Clause + CC BY 4.0](https://img.shields.io/badge/Licensing-BSD--3--Clause%20%2B%20CC%20BY%204.0-orange)](LICENSING.md)
 
 The BNL Genesis Mission Portfolio website showcases Brookhaven National Laboratory's contributions to DOE's Genesis Mission, including projects and resources in AI, HPC, and scientific computing. It is built with [Zensical](https://zensical.org) and was scaffolded with [SciPortfolio](https://github.com/BNL-CSD-Foundry/sci-portfolio-forge).
@@ -33,9 +33,10 @@ Please refer to the [Upstream Content Authoring Guide](https://github.com/BNL-Ge
 │   ├── resources/          # Resources page
 │   ├── about/              # About page
 │   └── assets/
+│       ├── fonts/          # Self-hosted Inter & JetBrains Mono (SIL OFL 1.1)
 │       ├── images/         # Logo & favicon
 │       └── stylesheets/
-│           └── extra.css   # Custom theme styles
+│           └── extra.css   # Custom theme styles (incl. @font-face)
 ├── macros/
 │   ├── main.py             # Macros plugin entry point — loads projects.py and events.py
 │   ├── projects.py         # Macros: Portfolio - project cards, project metadata panels
@@ -46,9 +47,13 @@ Please refer to the [Upstream Content Authoring Guide](https://github.com/BNL-Ge
 │   └── pre-commit          # Strips regenerated nav from commits
 ├── .github/workflows/
 │   └── deploy.yml          # CI/CD workflow for GitHub Pages
+├── LICENSES/               # Full license texts (BSD-3-Clause, CC-BY-4.0, OFL-1.1)
 ├── zensical.toml           # Site configuration (nav is regenerated)
 ├── README.md
-└── LICENSE
+├── LICENSE
+├── LICENSING.md            # License scope: software vs. content
+├── NOTICE                  # Copyright & U.S. Government rights
+└── THIRD_PARTY_NOTICES.md  # Third-party components and attributions
 ```
 
 ---
