@@ -15,7 +15,7 @@ All portfolio projects, news/events, and documentation are authored, reviewed, a
 
 - [`BNL-Genesis/portfolio-docs`](https://github.com/BNL-Genesis/portfolio-docs)
 
-Please refer to the [Upstream Content Authoring Guide](https://github.com/BNL-Genesis/portfolio-docs#content-authoring-guide) for instructions on creating new pages and submitting them for the required two-stakeholder review (Admins, Project Managers). Changes merged in `portfolio-docs` are automatically synchronized to this repository via GitHub Actions.
+Please refer to the [Upstream Content Authoring Guide](https://github.com/BNL-Genesis/portfolio-docs/blob/main/guides/content-authoring.md) for instructions on creating new pages and submitting them for the required two-stakeholder review (Admins, Project Managers). Changes merged in `portfolio-docs` are automatically synchronized to this repository via GitHub Actions.
 
 > [!NOTE]
 > Repository access requests are handled through [`BNL-Genesis/support`](https://github.com/BNL-Genesis/support/issues).
