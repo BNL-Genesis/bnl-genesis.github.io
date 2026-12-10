@@ -55,7 +55,8 @@ try:
     _pf = (
         _conf.get("project", {}).get("extra", {}).get("portfolio_framework", {})
     )
-except Exception:  # noqa: BLE001
+except Exception as exc:  # noqa: BLE001
+    print(f"warning: failed to parse {TOML_PATH}: {exc}", file=sys.stderr)
     _pf = {}
 
 _PORTFOLIO_DIR: str = _pf.get("portfolio_dir", "portfolio")
@@ -86,8 +87,14 @@ _NEWS_BLOCK_RE = re.compile(
 
 
 def _nav_label(meta: dict) -> str:
-    label = meta.get("nav_title") or meta.get("title") or meta["filename"]
-    return label.replace('"', '\\"')
+    label = str(meta.get("nav_title") or meta.get("title") or meta["filename"])
+    return (
+        label.replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("\n", "\\n")
+        .replace("\r", "\\r")
+        .replace("\t", "\\t")
+    )
 
 
 def _render_block(overview_url: str, subdir: str, pages: list[dict]) -> str:

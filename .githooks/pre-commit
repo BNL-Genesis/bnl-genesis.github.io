@@ -41,7 +41,8 @@ try:
     _pf = _conf.get('project', {}).get('extra', {}).get('portfolio_framework', {})
     _PORTFOLIO_LABEL = _pf.get('portfolio_label', 'Portfolio')
     _NEWS_LABEL = _pf.get('news_label', 'News & Events')
-except Exception:  # noqa: BLE001
+except Exception as exc:  # noqa: BLE001
+    print(f'pre-commit: warning: failed to parse {TOML_PATH}: {exc}', file=sys.stderr)
     _PORTFOLIO_LABEL = 'Portfolio'
     _NEWS_LABEL = 'News & Events'
 

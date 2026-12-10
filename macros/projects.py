@@ -15,8 +15,8 @@ Portfolio dropdown entries in ``zensical.toml``'s ``nav``.
 
 from __future__ import annotations
 
+import html
 import logging
-import os
 
 import jinja2
 from macro_utils import collect_pages, resolve_docs_dir, slug
@@ -86,7 +86,13 @@ def _badge(value: str, kind: str, label: str | None = None) -> str:
         A ``<span>`` element carrying the badge classes.
     """
     modifier = slug(value) if kind in ("role", "stage", "state") else kind
-    return f'<span class="badge badge--{modifier}">{label or value}</span>'
+    classes = (
+        f"badge badge--stage badge--{modifier}"
+        if kind == "stage" and modifier != "stage"
+        else f"badge badge--{modifier}"
+    )
+    text = html.escape(label or value)
+    return f'<span class="{classes}">{text}</span>'
 
 
 def _split_list(value: str) -> list[str]:
@@ -142,13 +148,14 @@ def _build_card(meta: dict, filename: str, role_prefix: str = "") -> str:
     Returns:
         A Markdown block wrapped in the ``project-card`` container.
     """
-    title = meta.get("title", filename)
-    summary = meta.get("summary", "")
+    title = str(meta.get("title", filename))
+    title_escaped = title.replace("[", "\\[").replace("]", "\\]")
+    summary = str(meta.get("summary", ""))
 
     lines = [
         '<div class="project-card" markdown>',
         "",
-        f'<p class="card-title" markdown>[{title}]({filename})</p>',
+        f'<p class="card-title" markdown>[{title_escaped}]({filename})</p>',
         "",
     ]
 
@@ -168,7 +175,7 @@ def _stat_card(number: int, label: str) -> str:
     return (
         '<div class="stat-card" markdown>\n'
         f'<span class="stat-number">{number}</span>\n'
-        f'<span class="stat-label">{label}</span>\n'
+        f'<span class="stat-label">{html.escape(label)}</span>\n'
         "</div>"
     )
 
@@ -191,7 +198,7 @@ def collect_projects(
         key, sorted by title.
     """
     pages = collect_pages(docs_dir, portfolio_dir)
-    return sorted(pages, key=lambda meta: meta.get("title", ""))
+    return sorted(pages, key=lambda meta: str(meta.get("title", "")).lower())
 
 
 def define_env(env) -> None:
@@ -222,7 +229,8 @@ def define_env(env) -> None:
 
         blocks = []
         for state in order:
-            heading = _STATE_HEADINGS.get(state, f"{state} Projects".strip())
+            default_heading = f"{state} Projects" if state else "Other Projects"
+            heading = _STATE_HEADINGS.get(state, default_heading)
             cards = "\n\n".join(
                 _build_card(meta, meta["filename"], role_prefix)
                 for meta in groups[state]
@@ -245,13 +253,12 @@ def define_env(env) -> None:
 
     @env.macro
     def has_portfolio() -> bool:
-        """Whether the portfolio directory exists.
+        """Whether the portfolio directory exists and contains at least one project.
 
         Drives the homepage's "Portfolio at a Glance" section: it is
-        omitted entirely when the directory doesn't exist, but always
-        shown once it does, even if every stat is zero.
+        omitted when the directory does not exist or has zero projects.
         """
-        return os.path.isdir(os.path.join(docs_dir, portfolio_dir))
+        return bool(collect_projects(docs_dir, portfolio_dir))
 
     @env.macro
     def portfolio_stats() -> str:
