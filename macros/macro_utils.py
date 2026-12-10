@@ -13,13 +13,43 @@ import re
 
 log = logging.getLogger("zensical.macros")
 
-_FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
+_FRONTMATTER_RE = re.compile(r"^---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|$)", re.DOTALL)
+
+
+def _strip_inline_comment(raw: str) -> str:
+    """Strip an unquoted ``# ...`` comment from a YAML scalar value."""
+    in_single = False
+    in_double = False
+    escaped = False
+    for idx, ch in enumerate(raw):
+        if escaped:
+            escaped = False
+            continue
+        if ch == "\\" and in_double:
+            escaped = True
+            continue
+        if ch == "'" and not in_double:
+            in_single = not in_single
+        elif ch == '"' and not in_single:
+            in_double = not in_double
+        elif ch == "#" and not in_single and not in_double:
+            if idx == 0 or raw[idx - 1].isspace():
+                return raw[:idx].rstrip()
+    return raw
+
+
+def _unquote(val: str) -> str:
+    """Remove one matching pair of outer single or double quotes."""
+    if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+        return val[1:-1]
+    return val
 
 
 def parse_frontmatter(content: str) -> dict:
     """Parse YAML-like front matter from a Markdown file.
 
-    Handles simple key-value pairs only; values may be quoted.
+    Handles simple key-value pairs only; skips ``#`` comment lines and
+    strips unquoted inline ``#`` comments. Values may be quoted.
 
     Args:
         content: Full text content of a Markdown file.
@@ -33,11 +63,15 @@ def parse_frontmatter(content: str) -> dict:
         return {}
 
     meta = {}
-    for line in match.group(1).split("\n"):
+    for line in match.group(1).splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
         if ":" not in line:
             continue
         key, val = line.split(":", 1)
-        meta[key.strip()] = val.strip().strip('"').strip("'")
+        clean_val = _unquote(_strip_inline_comment(val.strip()))
+        meta[key.strip()] = clean_val
 
     return meta
 

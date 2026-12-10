@@ -13,8 +13,8 @@ News & Events dropdown entries in ``zensical.toml``'s ``nav``.
 
 from __future__ import annotations
 
+import html
 import logging
-import os
 from datetime import datetime
 
 import jinja2
@@ -49,18 +49,37 @@ def _category_badge(category: str) -> str:
 
     E.g. ``Workshop`` -> ``badge--workshop``.
     """
-    return f'<span class="badge badge--{slug(category)}">{category}</span>'
+    return f'<span class="badge badge--{slug(category)}">{html.escape(category)}</span>'
 
 
-def _format_date(value: str) -> str:
+def _parse_date(value: object) -> datetime | None:
+    """Parse an ISO date or datetime string, returning ``None`` on failure."""
+    if not isinstance(value, str):
+        value = str(value) if value is not None else ""
+    text = value.strip()
+    if not text:
+        return None
+    for fmt in ("%Y-%m-%d",):
+        try:
+            return datetime.strptime(text, fmt)  # noqa: DTZ007
+        except ValueError:
+            pass
+    try:
+        parsed = datetime.fromisoformat(text)
+        return parsed.replace(tzinfo=None) if parsed.tzinfo else parsed
+    except ValueError:
+        return None
+
+
+def _format_date(value: object) -> str:
     """Format an ISO date (``2026-07-10``) for display (``July 10, 2026``).
 
-    Returns *value* unchanged if it isn't a valid ``YYYY-MM-DD`` date.
+    Returns *value* unchanged if it isn't a valid ISO date.
     """
-    try:
-        return datetime.strptime(value, "%Y-%m-%d").strftime("%B %d, %Y")  # noqa: DTZ007
-    except ValueError:
-        return value
+    parsed = _parse_date(value)
+    if parsed is not None:
+        return parsed.strftime("%B %d, %Y")
+    return str(value)
 
 
 def _build_card(meta: dict, filename: str, base: str = "") -> str:
@@ -76,15 +95,16 @@ def _build_card(meta: dict, filename: str, base: str = "") -> str:
     Returns:
         A Markdown block wrapped in the ``event-card`` container.
     """
-    title = meta.get("title", filename)
-    summary = meta.get("summary", "")
+    title = str(meta.get("title", filename))
+    title_escaped = title.replace("[", "\\[").replace("]", "\\]")
+    summary = str(meta.get("summary", ""))
     date = meta.get("date", "")
-    category = meta.get("category", "")
+    category = str(meta.get("category", ""))
 
     lines = [
         '<div class="event-card" markdown>',
         "",
-        f'<p class="card-title" markdown>[{title}]({base}{filename})</p>',
+        f'<p class="card-title" markdown>[{title_escaped}]({base}{filename})</p>',
         "",
     ]
 
@@ -119,7 +139,14 @@ def collect_events(
         key, sorted by date, most recent first.
     """
     pages = collect_pages(docs_dir, news_dir)
-    return sorted(pages, key=lambda meta: meta.get("date", ""), reverse=True)
+    return sorted(
+        pages,
+        key=lambda meta: (
+            _parse_date(meta.get("date")) or datetime.min,
+            str(meta.get("date", "")),
+        ),
+        reverse=True,
+    )
 
 
 def define_env(env) -> None:
@@ -133,13 +160,13 @@ def define_env(env) -> None:
 
     @env.macro
     def has_news() -> bool:
-        """Whether the news directory exists.
+        """Whether the news directory exists and contains at least one event.
 
         Drives the homepage's "Recent News & Events" teaser: the
-        section is omitted entirely when the directory doesn't exist,
-        but always shown once it does, even with zero news pages.
+        section is omitted when the directory does not exist or has zero
+        news pages.
         """
-        return os.path.isdir(os.path.join(docs_dir, news_dir))
+        return bool(collect_events(docs_dir, news_dir))
 
     @env.macro
     def event_cards(limit: int | None = None, from_home: bool = False) -> str:
@@ -155,7 +182,7 @@ def define_env(env) -> None:
         """
         base = f"{news_dir}/" if from_home else ""
         events = collect_events(docs_dir, news_dir)
-        if not events:
+        if not events or (limit is not None and limit <= 0):
             return "*No news or events are currently listed.*"
         if limit is not None:
             events = events[:limit]
@@ -184,7 +211,7 @@ def define_env(env) -> None:
             date_line = f"**{_format_date(str(date))}**"
             location = ctx.get("location")
             if location:
-                date_line += f" · {location}"
+                date_line += f" · {html.escape(str(location))}"
             parts.append(f'<span class="event-date">{date_line}</span>')
 
         return "\n".join(parts)

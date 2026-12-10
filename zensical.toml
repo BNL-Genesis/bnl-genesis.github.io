@@ -2,7 +2,7 @@
 site_name = "BNL Genesis Mission Portfolio"
 site_description = "Brookhaven National Laboratory's contributions to the DOE Genesis Mission — showcasing projects and resources in AI, HPC, and scientific computing."
 site_author = "Brookhaven National Laboratory"
-copyright = "&copy; 2026 Brookhaven National Laboratory &middot; <a href=\"https://github.com/BNL-Genesis/bnl-genesis.github.io/blob/main/LICENSING.md\">Licensing</a>"
+copyright = "&copy; 2026 Brookhaven Science Associates, LLC &middot; <a href=\"https://github.com/BNL-Genesis/bnl-genesis.github.io/blob/main/LICENSING.md\">Licensing</a>"
 site_url = "https://bnl-genesis.github.io"
 repo_url = "https://github.com/BNL-Genesis/bnl-genesis.github.io"
 repo_name = "bnl-genesis.github.io"
@@ -24,6 +24,9 @@ nav = [
 ]
 
 extra_css = ["assets/stylesheets/extra.css"]
+exclude_docs = """
+_*.md
+"""
 
 # The macros plugin renders the portfolio gallery, project
 # metadata panels, and News & Events list from page front matter.
@@ -57,36 +60,32 @@ features = [
   "header.autohide",
 ]
 
-icon = {
-  repo = "fontawesome/brands/git-alt"
-}
+[project.theme.icon]
+repo = "fontawesome/brands/git-alt"
 
-palette = [
-  {
-    scheme = "default",
-    primary = "indigo",
-    accent = "light blue",
-    toggle.icon = "material/weather-sunny",
-    toggle.name = "Switch to dark mode"
-  },
-  {
-    scheme = "slate",
-    primary = "indigo",
-    accent = "light blue",
-    toggle.icon = "material/weather-night",
-    toggle.name = "Switch to light mode"
-  }
-]
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "light blue"
+toggle = { icon = "material/weather-sunny", name = "Switch to dark mode" }
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "indigo"
+accent = "light blue"
+toggle = { icon = "material/weather-night", name = "Switch to light mode" }
 
 [project.extra]
-social = [
-  { icon = "fontawesome/solid/globe",
-    name = "Brookhaven National Laboratory",
-    link = "https://www.bnl.gov" },
-  { icon = "fontawesome/brands/github",
-    name = "BNL Genesis Mission on GitHub",
-    link = "https://github.com/BNL-Genesis" },
-]
+
+[[project.extra.social]]
+icon = "fontawesome/solid/globe"
+name = "Brookhaven National Laboratory"
+link = "https://www.bnl.gov"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+name = "BNL Genesis Mission on GitHub"
+link = "https://github.com/BNL-Genesis"
 
 [project.extra.generator]
 enable = false
@@ -111,11 +110,11 @@ toc = { permalink = true }
 details = {}
 superfences = {}
 tabbed = { alternate_style = true }
-emoji = {
-  emoji_index = "zensical.extensions.emoji.twemoji",
-  emoji_generator = "zensical.extensions.emoji.to_svg"
-}
 highlight = { anchor_linenums = true }
 mark = {}
 smartsymbols = {}
 tasklist = { custom_checkbox = true }
+
+[project.markdown_extensions.pymdownx.emoji]
+emoji_index = "zensical.extensions.emoji.twemoji"
+emoji_generator = "zensical.extensions.emoji.to_svg"
