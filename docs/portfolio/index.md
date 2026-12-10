@@ -9,8 +9,8 @@ BNL Genesis Mission Portfolio encompasses projects spanning multiple research do
 
 ??? question "Adding Project..."
     The gallery below is generated from the front matter of the project pages in
-    `docs/<portfolio_dir>/`: add a new project page (based on `_project_template.md`)
-    and it shows up here automatically.
+    `docs/portfolio/`, using `_project_template.md` as a base. For guidance and/or
+    support, please refer to [Portfolio Support](https://github.com/BNL-Genesis/support).
 
 ---
 

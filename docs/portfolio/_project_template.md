@@ -4,6 +4,7 @@ nav_title: "Short Nav Label"
 description: "One-sentence SEO description of the project."
 summary: "Short one- to two-sentence summary used for the project card on the Portfolio page."
 role: "Lead | Partner"
+stage: "Phase I | Phase II"  # Or Tier 1, Track A, etc.
 state: "Active | Completed | Planned | On Hold | Canceled"
 domain: "Scientific Domain 1, Scientific Domain 2"
 # Use tags for the search keywords
